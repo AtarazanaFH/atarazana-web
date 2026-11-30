@@ -15,6 +15,12 @@ export const partners = {
     logo: { src: '/assets/partners/segurosia.png', width: 585, height: 387 },
     line: { es: 'Agentes de IA para seguros', en: 'AI agents for insurance' },
   },
+  nothiring: {
+    name: 'nothiring',
+    url: 'https://nothiring.me/es',
+    logo: { src: '/assets/partners/nothiring.png', width: 1200, height: 239 },
+    line: { es: 'Reclutamiento técnico con IA', en: 'AI-native tech recruiting' },
+  },
   spacenodes: {
     name: 'SpaceNodes',
     url: 'https://spacenodes.systems/',
