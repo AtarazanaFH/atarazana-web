@@ -22,6 +22,7 @@ import { archiveLive, followingNumber, formatDate, inviteUrl, lumaProfile, marea
       </div>
       <figure class:list={["hero-pass", onBreak && "is-closed"]} aria-label={onBreak ? "Atarazana Founder House invitation: closed for Christmas" : `Invitation to Atarazana Founder House Marea ${nextMarea.number}`}>
         {onBreak && <Nieve count={34} seed={3} />}
+        {onBreak && <svg class="nieve-suelo" viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true"><path class="nieve-suelo-fondo" d="M0 22C30 10 60 14 92 20S150 8 196 14S270 26 310 16S372 6 400 14V48H0Z"/><path d="M0 32C40 22 78 26 118 32S182 22 228 26S300 38 344 30S384 22 400 26V48H0Z"/></svg>}
         <div class="pass">
           <div class="pass-slot" aria-hidden="true"></div>
           {onBreak && <Nieve count={18} seed={7} class="nieve--pass" />}

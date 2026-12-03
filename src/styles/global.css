@@ -264,6 +264,11 @@ h1, h2 {
 .nieve svg { display:block; width:var(--size); height:var(--size); fill:none; stroke:currentColor; stroke-width:1.6; }
 .nieve--pass { z-index:2; color:#50686c; }
 .nieve--pass span { opacity:calc(var(--op) * 0.55); }
+/* nieve acumulada al pie del marco, detrás de la tarjeta */
+.nieve-suelo { position:absolute; left:0; right:0; bottom:0; width:100%; height:56px; fill:var(--white); pointer-events:none; }
+.nieve-suelo-fondo { fill:var(--cement); }
+.is-closed .pass-hint { bottom:10px; color:var(--black); }
+.is-closed .pass-hint::before { color:var(--deep); }
 @media (prefers-reduced-motion:no-preference) {
   .nieve span { animation:nieve var(--fall) linear var(--delay) infinite; }
   .nieve svg { animation:copo var(--fall) linear var(--delay) infinite; }
