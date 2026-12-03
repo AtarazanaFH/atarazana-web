@@ -250,10 +250,8 @@ h1, h2 {
 .pass-wanted > span:first-child { display:inline-flex; align-items:center; gap:10px; }
 .pass-code { width:56px; height:22px; fill:var(--white); flex:none; }
 
-/* Parón de Navidad (`onBreak` en mareas.ts): sello de cerrado, estrella de ocho puntas y nieve */
+/* Parón de Navidad (`onBreak` en mareas.ts): sello de cerrado y nieve */
 .is-closed .pass-body { position:relative; }
-.pass-star { position:absolute; top:20px; right:18px; width:40px; height:40px; fill:var(--signal); stroke:var(--black); stroke-width:1; stroke-linejoin:miter; }
-.pass-star-lace { fill:none; stroke-width:0.6; }
 .pass-break { justify-content:center; white-space:nowrap; }
 .pass-stamp {
   position:absolute; left:50%; top:150px; z-index:1; transform:translateX(-50%) rotate(-8deg);

@@ -28,7 +28,6 @@ import { archiveLive, followingNumber, formatDate, inviteUrl, lumaProfile, marea
           <div class="pass-top"><span>Invitation</span><span>{onBreak ? "Closed" : `No. ${nextMarea.number}`}</span></div>
           <div class="pass-body">
             <Logo class="pass-mark" />
-            {onBreak && <svg class="pass-star" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-11.3L3.3-8H8V-3.3L11.3 0L8 3.3V8H3.3L0 11.3L-3.3 8H-8V3.3L-11.3 0L-8-3.3V-8H-3.3Z"/><path class="pass-star-lace" d="M-8-8H8V8H-8ZM0-11.3L11.3 0L0 11.3L-11.3 0Z"/></svg>}
             <p class="pass-title">Atarazana<br>Founder House</p>
             <dl class="pass-data">
               <div><dt>Marea</dt><dd>{onBreak ? followingNumber : nextMarea.number}</dd></div>
