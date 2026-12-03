@@ -250,6 +250,29 @@ h1, h2 {
 .pass-wanted > span:first-child { display:inline-flex; align-items:center; gap:10px; }
 .pass-code { width:56px; height:22px; fill:var(--white); flex:none; }
 
+/* Parón de Navidad (`onBreak` en mareas.ts): sello de cerrado, estrella de ocho puntas y nieve */
+.is-closed .pass-body { position:relative; }
+.pass-star { position:absolute; top:20px; right:18px; width:40px; height:40px; fill:var(--signal); stroke:var(--black); stroke-width:1; stroke-linejoin:miter; }
+.pass-star-lace { fill:none; stroke-width:0.6; }
+.pass-break { justify-content:center; white-space:nowrap; }
+.pass-stamp {
+  position:absolute; left:50%; top:150px; z-index:1; transform:translateX(-50%) rotate(-8deg);
+  padding:8px 12px 6px; border:4px double var(--deep); color:var(--deep);
+  font:400 26px/1 var(--font-display); text-transform:uppercase; text-align:center; white-space:nowrap;
+  background:rgba(232, 243, 241, 0.8); pointer-events:none;
+}
+.nieve { position:absolute; inset:0; overflow:hidden; pointer-events:none; color:var(--white); }
+.nieve span { position:absolute; top:0; left:var(--x); width:var(--size); height:100%; opacity:var(--op); transform:translateY(calc(var(--op) * 100%)); }
+.nieve svg { display:block; width:var(--size); height:var(--size); fill:none; stroke:currentColor; stroke-width:1.6; }
+.nieve--pass { z-index:2; color:#50686c; }
+.nieve--pass span { opacity:calc(var(--op) * 0.55); }
+@media (prefers-reduced-motion:no-preference) {
+  .nieve span { animation:nieve var(--fall) linear var(--delay) infinite; }
+  .nieve svg { animation:copo var(--fall) linear var(--delay) infinite; }
+}
+@keyframes nieve { from { transform:translate(0, -6%); } to { transform:translate(var(--drift), 100%); } }
+@keyframes copo { to { rotate:180deg; } }
+
 @media (prefers-reduced-motion:no-preference) {
   .hero-copy { animation:hero-in 0.6s var(--ease) both; }
   /* backwards: al terminar suelta el transform para que funcione el hover */
