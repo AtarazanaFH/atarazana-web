@@ -23,7 +23,6 @@ import { archiveLive, followingNumber, formatDate, inviteUrl, lumaProfile, marea
       <figure class:list={["hero-pass", onBreak && "is-closed"]} aria-label={onBreak ? "Invitación de Atarazana Founder House: cerrado por Navidad" : `Invitación a la Marea ${nextMarea.number} de Atarazana Founder House`}>
         {onBreak && <Nieve count={34} seed={3} />}
         {onBreak && <svg class="nieve-suelo" viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true"><path class="nieve-suelo-fondo" d="M0 22C30 10 60 14 92 20S150 8 196 14S270 26 310 16S372 6 400 14V48H0Z"/><path d="M0 32C40 22 78 26 118 32S182 22 228 26S300 38 344 30S384 22 400 26V48H0Z"/></svg>}
-        {onBreak && <svg class="muneco" viewBox="0 0 60 72" aria-hidden="true"><path class="muneco-brazo" d="M15 40L3 31M7 34L4 38M45 40L57 30M53 33L57 37"/><circle class="muneco-cuerpo" cx="30" cy="52" r="15"/><circle class="muneco-cuerpo" cx="30" cy="27" r="10"/><path class="muneco-bufanda" d="M20 34H40V39H35V48H31V39H20Z"/><path class="muneco-sombrero" d="M21 17H39V15H35V3H25V15H21Z"/><path class="muneco-negro" d="M26 24h3v3h-3z M31 24h3v3h-3z M28.5 45h3v3h-3z M28.5 52h3v3h-3z"/><path class="muneco-nariz" d="M30 28L40 30L30 31Z"/></svg>}
         <div class="pass">
           <div class="pass-slot" aria-hidden="true"></div>
           {onBreak && <Nieve count={18} seed={7} class="nieve--pass" />}
@@ -34,8 +33,8 @@ import { archiveLive, followingNumber, formatDate, inviteUrl, lumaProfile, marea
             <dl class="pass-data">
               <div><dt>Marea</dt><dd>{onBreak ? followingNumber : nextMarea.number}</dd></div>
               <div><dt>Ciudad</dt><dd>Málaga</dd></div>
-              <div><dt>Fecha</dt><dd>{onBreak ? "Por anunciar" : formatDate("es", nextMarea.date)}</dd></div>
-              <div><dt>Plazas</dt><dd>{nextMarea.capacity}</dd></div>
+              <div class:list={[onBreak && "pass-wide"]}><dt>Fecha</dt><dd>{onBreak ? "Por anunciar" : formatDate("es", nextMarea.date)}</dd></div>
+              {!onBreak && <div><dt>Plazas</dt><dd>{nextMarea.capacity}</dd></div>}
             </dl>
             {onBreak && <p class="pass-stamp" aria-hidden="true" set:html="Cerrado<br>por Navidad" />}
             <p class="pass-name"><span>Nombre</span><b>¿Tú?</b></p>

@@ -252,11 +252,12 @@ h1, h2 {
 
 /* Parón de Navidad (`onBreak` en mareas.ts): sello de cerrado y nieve */
 .is-closed .pass-body { position:relative; }
+.pass-data > div.pass-wide { grid-column:1 / -1; padding-right:0; border-right:none; }
 .pass-break { justify-content:center; white-space:nowrap; }
 .pass-stamp {
-  position:absolute; left:50%; top:150px; z-index:1; transform:translateX(-50%) rotate(-8deg);
+  position:absolute; left:71%; top:190px; z-index:1; transform:translateX(-50%) rotate(-8deg);
   padding:8px 12px 6px; border:4px double var(--deep); color:var(--deep);
-  font:400 26px/1 var(--font-display); text-transform:uppercase; text-align:center; white-space:nowrap;
+  font:400 22px/1 var(--font-display); text-transform:uppercase; text-align:center; white-space:nowrap;
   background:rgba(232, 243, 241, 0.8); pointer-events:none;
 }
 .nieve { position:absolute; inset:0; overflow:hidden; pointer-events:none; color:var(--white); }
@@ -267,15 +268,6 @@ h1, h2 {
 /* nieve acumulada al pie del marco, detrás de la tarjeta */
 .nieve-suelo { position:absolute; left:0; right:0; bottom:0; width:100%; height:56px; fill:var(--white); pointer-events:none; }
 .nieve-suelo-fondo { fill:var(--cement); }
-/* muñeco de nieve plantado sobre el montón */
-.muneco { position:absolute; right:24px; bottom:12px; z-index:2; width:66px; height:79px; overflow:visible; pointer-events:none; }
-@media (max-width:600px) { .muneco { right:8px; bottom:6px; width:52px; height:62px; } }
-.muneco-cuerpo { fill:var(--white); stroke:var(--black); stroke-width:1.5; }
-.muneco-brazo { fill:none; stroke:var(--cement); stroke-width:2; }
-.muneco-bufanda { fill:var(--signal); }
-.muneco-negro { fill:var(--black); }
-.muneco-sombrero { fill:var(--black); stroke:var(--cement); stroke-width:1; }
-.muneco-nariz { fill:var(--beacon); }
 .is-closed .pass-hint { bottom:10px; color:var(--black); }
 .is-closed .pass-hint::before { color:var(--deep); }
 @media (prefers-reduced-motion:no-preference) {
