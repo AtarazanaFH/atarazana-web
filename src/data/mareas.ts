@@ -37,7 +37,7 @@ export interface Marea {
 export const mareas: Marea[] = [
   {
     number: '002',
-    date: '2026-12-03',
+    date: '2026-12-02', // SOLO PREVIEW: no mergear
     capacity: 45,
     format: { es: 'Charlas', en: 'Talks' },
     title: { es: 'Segunda marea', en: 'Second Marea' },
