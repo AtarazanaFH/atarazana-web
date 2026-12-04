@@ -5,7 +5,8 @@ import Logo from "../components/Logo.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import Lineup from "../components/Lineup.astro";
 import PartnerGrid from "../components/PartnerGrid.astro";
-import { archiveLive, formatDate, mareaUrl, nextMarea } from "../data/mareas";
+import Nieve from "../components/Nieve.astro";
+import { archiveLive, followingNumber, formatDate, inviteUrl, lumaProfile, mareaUrl, nextMarea, onBreak } from "../data/mareas";
 ---
 <SiteLayout lang="es" page="index">
 <section class="hero reveal">
@@ -14,27 +15,32 @@ import { archiveLive, formatDate, mareaUrl, nextMarea } from "../data/mareas";
         <h1>Atarazana <span class="hl">Founder House</span></h1>
         <p class="sub">Encuentros en Málaga para la gente que construye tecnología: founders, ingenieros, producto, diseño e IA. Charlas y tiempo para conocernos. <strong>Gratis y con invitación.</strong></p>
         <div class="hero-actions">
-          <a class="cta" href={nextMarea.luma} target="_blank" rel="noopener">Pide paso</a>
+          <a class="cta" href={inviteUrl} target="_blank" rel="noopener">Pide paso</a>
           <a class="cta-ghost" href="#que-es">Qué es</a>
           <a class="cta-ghost" href={pageUrl("es", "partners")}>Cómo ser partner</a>
         </div>
       </div>
-      <figure class="hero-pass" aria-label={`Invitación a la Marea ${nextMarea.number} de Atarazana Founder House`}>
+      <figure class:list={["hero-pass", onBreak && "is-closed"]} aria-label={onBreak ? "Invitación de Atarazana Founder House: cerrado por Navidad" : `Invitación a la Marea ${nextMarea.number} de Atarazana Founder House`}>
+        {onBreak && <Nieve count={34} seed={3} />}
+        {onBreak && <svg class="nieve-suelo" viewBox="0 0 400 48" preserveAspectRatio="none" aria-hidden="true"><path class="nieve-suelo-fondo" d="M0 22C30 10 60 14 92 20S150 8 196 14S270 26 310 16S372 6 400 14V48H0Z"/><path d="M0 32C40 22 78 26 118 32S182 22 228 26S300 38 344 30S384 22 400 26V48H0Z"/></svg>}
         <div class="pass">
           <div class="pass-slot" aria-hidden="true"></div>
-          <div class="pass-top"><span>Invitación</span><span>Nº {nextMarea.number}</span></div>
+          {onBreak && <Nieve count={18} seed={7} class="nieve--pass" />}
+          <div class="pass-top"><span>Invitación</span><span>{onBreak ? "Cerrado" : `Nº ${nextMarea.number}`}</span></div>
           <div class="pass-body">
             <Logo class="pass-mark" />
             <p class="pass-title">Atarazana<br>Founder House</p>
             <dl class="pass-data">
-              <div><dt>Marea</dt><dd>{nextMarea.number}</dd></div>
+              <div><dt>Marea</dt><dd>{onBreak ? followingNumber : nextMarea.number}</dd></div>
               <div><dt>Ciudad</dt><dd>Málaga</dd></div>
-              <div><dt>Fecha</dt><dd>{formatDate("es", nextMarea.date)}</dd></div>
-              <div><dt>Plazas</dt><dd>{nextMarea.capacity}</dd></div>
+              <div class:list={[onBreak && "pass-wide"]}><dt>Fecha</dt><dd>{onBreak ? "Por anunciar" : formatDate("es", nextMarea.date)}</dd></div>
+              {!onBreak && <div><dt>Plazas</dt><dd>{nextMarea.capacity}</dd></div>}
             </dl>
+            {onBreak && <p class="pass-stamp" aria-hidden="true" set:html="Cerrado<br>por Navidad" />}
             <p class="pass-name"><span>Nombre</span><b>¿Tú?</b></p>
           </div>
-          {nextMarea.partnerWanted && <p class="pass-wanted"><span><span class="pulse" aria-hidden="true"></span>Se busca partner</span><span>Marea {nextMarea.number}</span></p>}
+          {onBreak && <p class="pass-wanted pass-break">Volvemos tras las fiestas</p>}
+          {!onBreak && nextMarea.partnerWanted && <p class="pass-wanted"><span><span class="pulse" aria-hidden="true"></span>Se busca partner</span><span>Marea {nextMarea.number}</span></p>}
           <div class="pass-foot" aria-hidden="true"><svg class="pass-code" viewBox="0 0 56 24" preserveAspectRatio="none"><rect x="0" width="2" height="24"/><rect x="3" width="3" height="24"/><rect x="7" width="1" height="24"/><rect x="10" width="4" height="24"/><rect x="15" width="2" height="24"/><rect x="18" width="1" height="24"/><rect x="22" width="2" height="24"/><rect x="25" width="3" height="24"/><rect x="29" width="2" height="24"/><rect x="33" width="1" height="24"/><rect x="38" width="1" height="24"/><rect x="40" width="2" height="24"/><rect x="45" width="1" height="24"/><rect x="48" width="1" height="24"/><rect x="52" width="1" height="24"/><rect x="54" width="2" height="24"/></svg></div>
         </div>
         <p class="pass-hint" aria-hidden="true">Agárrala y lánzala</p>
@@ -45,16 +51,18 @@ import { archiveLive, formatDate, mareaUrl, nextMarea } from "../data/mareas";
   <section class="session reveal" id="session">
     <div class="wrap session-grid">
       <div class="session-meta">
-        <p class="kicker">Próximo encuentro</p>
+        <p class="kicker">{onBreak ? "Última marea" : "Próximo encuentro"}</p>
         <p class="big">Marea {nextMarea.number}</p>
-        <p class="muted">Llamamos marea a cada encuentro: siempre vuelve.</p>
+        <p class="muted">Llamamos marea a cada encuentro: siempre vuelve.{onBreak && " La próxima, después de Navidad."}</p>
         <dl class="facts">
           <div><dt>Cuándo</dt><dd>{formatDate("es", nextMarea.date)}</dd></div>
-          <div><dt>Dónde</dt><dd>Málaga. La dirección va en la invitación</dd></div>
+          <div><dt>Dónde</dt><dd>{onBreak ? (nextMarea.venue ?? "Málaga") : "Málaga. La dirección va en la invitación"}</dd></div>
           <div><dt>Plazas</dt><dd>{nextMarea.capacity} personas</dd></div>
           <div><dt>Precio</dt><dd>Gratis</dd></div>
         </dl>
-        <a class="session-status" href={nextMarea.luma} target="_blank" rel="noopener"><span class="pulse" aria-hidden="true"></span>Invitaciones abiertas</a>
+        {onBreak
+          ? <a class="session-status" href={lumaProfile} target="_blank" rel="noopener">Cerrado por Navidad</a>
+          : <a class="session-status" href={nextMarea.luma} target="_blank" rel="noopener"><span class="pulse" aria-hidden="true"></span>Invitaciones abiertas</a>}
       </div>
       <div class="session-lineup">
         <Lineup lang="es" marea={nextMarea} />
@@ -120,7 +128,7 @@ import { archiveLive, formatDate, mareaUrl, nextMarea } from "../data/mareas";
         </div>
       </div>
       <p><strong>¿Quieres enseñar algo?</strong> Si quieres hacer una demo en una próxima marea, escríbenos a <a href="mailto:atarazanafh@gmail.com">atarazanafh@gmail.com</a>. No hace falta que esté terminado.</p>
-      <div class="actions"><a class="cta" href={nextMarea.luma} target="_blank" rel="noopener">Pide paso</a></div>
+      <div class="actions"><a class="cta" href={inviteUrl} target="_blank" rel="noopener">Pide paso</a></div>
     </div>
   </section>
 

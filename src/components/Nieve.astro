@@ -1,0 +1,23 @@
+---
+// Copos que caen, para el parón de Navidad. Capa decorativa: no se lee ni se puede pulsar.
+// Las posiciones salen de una semilla fija, así cada build pinta la misma nevada.
+interface Props { count?: number; seed?: number; class?: string; }
+const { count = 24, seed = 1, class: className } = Astro.props;
+let s = seed;
+const rand = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
+const flakes = Array.from({ length: count }, () => ({
+  x: (rand() * 100).toFixed(1),
+  size: Math.round(7 + rand() * 11),
+  fall: (7 + rand() * 9).toFixed(1),
+  delay: (-rand() * 16).toFixed(1),
+  drift: Math.round((rand() - 0.5) * 60),
+  op: (0.45 + rand() * 0.5).toFixed(2),
+}));
+---
+<div class:list={["nieve", className]} aria-hidden="true">
+  {flakes.map((f) => (
+    <span style={`--x:${f.x}%;--size:${f.size}px;--fall:${f.fall}s;--delay:${f.delay}s;--drift:${f.drift}px;--op:${f.op}`}>
+      <svg viewBox="-10 -10 20 20"><path d="M0-9V9M-7.8-4.5L7.8 4.5M-7.8 4.5L7.8-4.5M-2.5-7.5L0-5L2.5-7.5M-2.5 7.5L0 5L2.5 7.5M-7.7-1.6L-4.3-2.5L-5.2-5.9M7.7 1.6L4.3 2.5L5.2 5.9M-7.7 1.6L-4.3 2.5L-5.2 5.9M7.7-1.6L4.3-2.5L5.2-5.9"/></svg>
+    </span>
+  ))}
+</div>

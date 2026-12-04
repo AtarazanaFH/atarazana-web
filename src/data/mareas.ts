@@ -102,7 +102,18 @@ export const visibleMareas = mareas.filter(isVisible);
 export const archiveLive = visibleMareas.length > 0;
 
 // La próxima marea que anuncia la portada (borradores incluidos: el borrador es la tarjeta del archivo, no el anuncio).
-export const nextMarea = [...mareas].reverse().find((m) => !isPast(m)) ?? mareas[0];
+const upcoming = [...mareas].reverse().find((m) => !isPast(m));
+export const nextMarea = upcoming ?? mareas[0];
+
+// Parón de Navidad. Con `true` y sin ninguna marea próxima, la invitación del hero sale
+// "Cerrado por Navidad", con nieve, y los botones de "Pide paso" llevan al perfil de Luma.
+// En cuanto se añade la siguiente marea, la portada vuelve sola a anunciarla; después se pone a `false`.
+const christmasBreak = true;
+export const onBreak = christmasBreak && !upcoming;
+export const lumaProfile = 'https://luma.com/user/atarazana';
+export const inviteUrl = onBreak ? lumaProfile : nextMarea.luma;
+// Número de la marea que viene después del parón.
+export const followingNumber = String(Number(mareas[0].number) + 1).padStart(3, '0');
 
 // Vecinas en el tiempo, para navegar entre mareas desde su página.
 export function neighbours(m: Marea) {
