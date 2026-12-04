@@ -166,6 +166,12 @@ test('la invitación lleva al perfil, al directorio y al cierre de sesión, tamb
   await peerLink.click();
   await page.locator('[data-state="person"]:visible').waitFor();
   assert.equal(await page.locator('[data-name]').textContent(), name);
+  assert.equal(await page.locator('[data-edit]').isVisible(), false, 'En la ficha de otra persona no se edita');
+  // Pasó en producción: desde tu propia ficha no había forma de volver a editar el perfil.
+  await page.locator('[data-state="person"] .m-back').click();
+  await selfCard.locator('a').click();
+  await page.locator('[data-edit]:visible').click();
+  await page.waitForFunction(() => document.querySelector('[name="name"]')?.value === 'Persona de prueba');
   await page.goto(`${origin}/en/tripulacion`);
   await page.locator('[data-browse]:visible').waitFor();
   assert.equal(await page.locator('html').getAttribute('lang'), 'en');

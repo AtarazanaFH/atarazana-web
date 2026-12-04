@@ -44,7 +44,7 @@ export const tripulacionCopy = {
       : `Has coincidido con otras ${n} personas. Rellena tu perfil y las verás.`,
     gateHidden: 'Tienes el modo incógnito activado. Mientras siga así, tampoco ves a los demás.',
     fillIt: 'Rellenar mi perfil',
-    myProfile: 'Tu perfil',
+    editProfile: 'Editar tu perfil',
     signOut: 'Salir',
     exportCsv: 'Descargar CSV',
     // perfil propio
@@ -122,7 +122,7 @@ export const tripulacionCopy = {
       : `You met ${n} other people at a marea. Fill in your profile to see them.`,
     gateHidden: 'You have incognito mode on. While it stays on, you cannot see others either.',
     fillIt: 'Fill in my profile',
-    myProfile: 'Your profile',
+    editProfile: 'Edit your profile',
     signOut: 'Sign out',
     exportCsv: 'Download CSV',
     editKicker: 'Your profile',
