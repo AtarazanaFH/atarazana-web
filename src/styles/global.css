@@ -1054,6 +1054,7 @@ a.m-card:hover .m-name { color:var(--signal); }
 .m-person-photo .m-photo { border:1px solid var(--structure); }
 .m-person h1 { line-height:1.2; margin-bottom:16px; }
 .m-person-role { font:500 13px/1.5 var(--font-mono); text-transform:uppercase; letter-spacing:0.08em; color:var(--cement); margin-bottom:24px; }
+.m-edit { margin-top:24px; }
 .m-person-links { list-style:none; margin:40px 0; border-top:1px solid var(--structure); max-width:560px; }
 .m-person-links li { border-bottom:1px solid var(--structure); }
 .m-person-links a { display:flex; gap:24px; padding:16px 0; color:var(--white); text-decoration:none; overflow-wrap:anywhere; }

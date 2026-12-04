@@ -29,7 +29,7 @@ const t = tripulacionCopy[lang];
             <p class="lead" data-lead>{t.dirLead}</p>
           </div>
           <div class="m-actions">
-            <a class="cta-ghost" href={tripulacionUrl(lang, 'perfil')}>{t.myProfile}</a>
+            <a class="cta-ghost" href={tripulacionUrl(lang, 'perfil')}>{t.editProfile}</a>
             <button class="cta-ghost" type="button" data-export hidden>{t.exportCsv}</button>
             <button class="m-link" type="button" data-signout>{t.signOut}</button>
           </div>
@@ -108,6 +108,7 @@ const t = tripulacionCopy[lang];
             <h1 data-name></h1>
             <p class="m-person-role" data-role></p>
             <p class="lead" data-building></p>
+            <a class="cta m-edit" href={tripulacionUrl(lang, 'perfil')} data-edit hidden>{t.editProfile}</a>
             <ul class="m-person-links" data-links></ul>
             <p class="m-label" data-shared-label>{t.shared}</p>
             <ul class="m-person-mareas" data-shared></ul>

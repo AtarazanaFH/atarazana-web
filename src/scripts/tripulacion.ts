@@ -374,6 +374,8 @@ async function personView({ root, lang, t, sb }: Ctx) {
   $(root, '[data-name]').textContent = p.name;
   $(root, '[data-role]').textContent = [p.role, p.company].filter(Boolean).join(' · ');
   $(root, '[data-building]').textContent = p.building ?? '';
+  // Tu propia ficha: desde aquí se vuelve a editar.
+  $(root, '[data-edit]').hidden = p.id !== s.user.id;
   $(root, '[data-shared-label]').textContent = admin ? t.sharedAdmin : t.shared;
   $(root, '[data-shared]').replaceChildren(...p.mareas.map((n) => h('li', {},
     h('a', { href: `${lang === 'en' ? '/en' : ''}/mareas/${n}` }, `Marea ${n}`), mareaTitle(lang, n) ? ` · ${mareaTitle(lang, n)}` : '')));
