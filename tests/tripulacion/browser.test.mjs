@@ -168,7 +168,7 @@ test('la invitación lleva al perfil, al directorio y al cierre de sesión, tamb
   assert.equal(await page.locator('[data-name]').textContent(), name);
   assert.equal(await page.locator('[data-edit]').isVisible(), false, 'En la ficha de otra persona no se edita');
   // Pasó en producción: desde tu propia ficha no había forma de volver a editar el perfil.
-  await page.locator('.m-back').click();
+  await page.locator('[data-state="person"] .m-back').click();
   await selfCard.locator('a').click();
   await page.locator('[data-edit]:visible').click();
   await page.waitForFunction(() => document.querySelector('[name="name"]')?.value === 'Persona de prueba');
