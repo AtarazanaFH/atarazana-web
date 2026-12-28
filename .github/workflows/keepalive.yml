@@ -1,7 +1,7 @@
 name: Keepalive
 
-# Supabase (plan gratuito) pausa el proyecto tras 7 días sin actividad. Cada 2 días se hace
-# una consulta mínima por la API: solo pide el recuento de admins, no descarga ningún dato.
+# Supabase (plan gratuito) pausa el proyecto tras 7 días sin actividad. Cada 2 días se actualiza
+# una fila de latido en public.keepalive para registrar escritura real en Postgres.
 on:
   schedule:
     - cron: '41 6 */2 * *'
@@ -17,13 +17,17 @@ jobs:
     # Mismo entorno que la copia de seguridad: solo main llega a estos secretos.
     environment: backup
     steps:
-      - name: Consultar Supabase
+      - name: Actualizar latido en Supabase
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
-          code=$(curl -sS -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 10 -I \
+          now=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 10 \
+            -X POST "$SUPABASE_URL/rest/v1/keepalive?on_conflict=id" \
             -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" \
-            -H 'Prefer: count=exact' "$SUPABASE_URL/rest/v1/mercado_admins?select=email&limit=1")
+            -H "Content-Type: application/json" \
+            -H "Prefer: resolution=merge-duplicates,return=minimal" \
+            -d "{\"id\":1,\"pinged_at\":\"$now\"}")
           echo "Respuesta: $code"
           test "$code" -lt 300

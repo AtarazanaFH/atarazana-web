@@ -291,3 +291,12 @@ create trigger mercado_forget_invite after insert on public.mercado_profiles
 
 -- La cuenta de Atarazana es admin siempre. Volver a ejecutar este archivo la restaura si alguien la quita.
 insert into public.mercado_admins (email) values ('atarazanafh@gmail.com') on conflict do nothing;
+
+-- Latido de actividad para evitar que el plan gratuito de Supabase pause el proyecto.
+-- Solo la toca .github/workflows/keepalive.yml con la service key.
+create table if not exists public.keepalive (
+  id smallint primary key default 1 check (id = 1),
+  pinged_at timestamptz not null default now()
+);
+alter table public.keepalive enable row level security;
+revoke all on public.keepalive from public, anon, authenticated;
